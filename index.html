@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダム画像表示アプリ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    img {
+      max-width: 90%;
+      height: auto;
+      margin-top: 20px;
+    }
+    button {
+      font-size: 18px;
+      margin: 10px;
+      padding: 10px 20px;
+      width: 40%;
+      max-width: 200px;
+    }
+    @media (max-width: 600px) {
+      button {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>ランダム画像表示</h1>
+  <button onclick="showNext()">次へ</button>
+  <button onclick="reset()">リセット</button>
+  <div id="imageContainer"></div>
+
+  <script>
+    let numbers = [];
+    let currentIndex = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function reset() {
+      numbers = Array.from({ length: 93 }, (_, i) => i + 1);
+      shuffle(numbers);
+      currentIndex = 0;
+      document.getElementById("imageContainer").innerHTML = "";
+      alert("リセットしました！");
+    }
+
+    function showNext() {
+      if (currentIndex < numbers.length) {
+        const num = numbers[currentIndex++];
+        const img = document.createElement("img");
+        img.src = `images/${num}.jpg`;
+        img.alt = `画像 ${num}`;
+        document.getElementById("imageContainer").innerHTML = "";
+        document.getElementById("imageContainer").appendChild(img);
+      } else {
+        alert("すべての画像を表示しました！");
+      }
+    }
+
+    reset();
+  </script>
+</body>
+</html>
